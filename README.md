@@ -5,6 +5,8 @@
 
 Es un estándar abierto que permite a las aplicaciones de Inteligencia Artificial conectarse de forma segura con datos y herramientas externas. Actúa como un puente universal para que diferentes modelos de lenguaje puedan interactuar con sistemas locales o remotos sin necesidad de integraciones personalizadas para cada uno.
 
+[MCP anthropic](https://github.com/modelcontextprotocol)
+
 ## ¿Por qué se creó?
 
 Se desarrolló para solucionar la fragmentación en el ecosistema de IA. Antes, conectar un modelo a una base de datos o un archivo requería un código específico. MCP estandariza este proceso, permitiendo que una sola implementación funcione en múltiples plataformas y aplicaciones.
@@ -16,25 +18,25 @@ Opera bajo una arquitectura cliente-servidor. El Host (como una interfaz de chat
 
 ## Ejemplo de Configuración: Filesystem con Claude Desktop
 
-#### -requerimientos 
+#### -Requisitos 
 
-1- instalar nodejs 
+1- Instalar nodejs 
 
 [NODE JS](https://nodejs.org/es)
 
 
-* para verificar la instalacion
+* Para verificar la instalación
 ```bash
 node --version
 ```
 
-2- entrar en la configuracion de Claude MCP
+2- Entrar en la configuración de Claude MCP
 
  [Filesystem MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)
 
 Esta configuración permite que la IA interactúe con los archivos de tu sistema local de forma segura.
 
-```
+```json
   "mcpServers": {
     "filesystem": {
       "command": "cmd",
@@ -70,9 +72,9 @@ Desglose de la configuración:
   
 ## MCP de GITHUB
 
-1- configurar claude con el siguiente codigo:
+1- Configurar claude con el siguiente codigo:
 
-```
+```json
 {
   "mcpServers": {
     "github": {
@@ -90,6 +92,45 @@ Desglose de la configuración:
 ```
 
 [MCP GITHUB](https://github.com/modelcontextprotocol/servers/tree/main/src/git)
+
+Crear un personal token y agregar los siguientes permisos:
+
+-issues
+-metadata
+-pull requests
+-contents
+
+## CREAR MI PROPIO MCP
+
+
+#### 1- Ejecutar 
+```bash
+npm init -y
+npm install @modelcontextprotocol/sdk
+```
+### 2 Configurar el entorno
+
+En el archivo package.json  cambia "type": "commonjs" por "type": "module"
+
+
+#### 3- MCP que manda un saludo
+
+index.js  -> 
+
+#### 4- Configuracion en claude
+
+```json
+"mcpServers": {
+  "mi-mcp-personal": {
+    "command": "node",
+    "args": ["C:/RutaDeMiPc"]
+  }
+}
+```
+NOTA: agregar la ruta de MI PC!!
+
+[SDK PYTHON](https://github.com/modelcontextprotocol/python-sdk)
+
 
 
 
