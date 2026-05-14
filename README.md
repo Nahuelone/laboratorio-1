@@ -87,6 +87,7 @@ Desglose de la configuración:
     }
   }
 }
+```
 
 [MCP GITHUB](https://github.com/modelcontextprotocol/servers/tree/main/src/git)
 
