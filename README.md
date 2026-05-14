@@ -114,7 +114,7 @@ En el archivo package.json  cambia "type": "commonjs" por "type": "module"
 
 #### 3- MCP que manda un saludo
 
-index.js  -> 
+index.js codigo en javascript que te manda un saludo 
 
 #### 4- Configuracion en claude
 
