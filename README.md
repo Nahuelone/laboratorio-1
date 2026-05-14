@@ -1,4 +1,3 @@
-
 # Model Context Protocol (MCP)
 
 ## ¿Qué es un MCP?
